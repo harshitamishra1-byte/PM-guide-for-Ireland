@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Project Management Guide for Irish SMEs & Charities</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f8f7f4;
+            --white: #ffffff;
+            --indigo: #6366f1;
+            --purple: #8b5cf6;
+            --lavender: #a78bfa;
+            --coral: #ff6b6b;
+            --teal: #14b8a6;
+            --orange: #f59e0b;
+            --charcoal: #2d3748;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--charcoal);
+            background: var(--cream);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--indigo), var(--purple), var(--coral));
+            z-index: 10001;
+            transition: width 0.1s ease;
+        }
+
+        /* Loading Screen */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.8s, visibility 0.8s;
+        }
+
+        .page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loader-spinner {
+            width: 80px;
+            height: 80px;
+            border: 6px solid rgba(255,255,255,0.2);
+            border-top: 6px solid white;
+            border-radius: 50%;
+            animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+            margin: 0 auto 30px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-content h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* Morphing Background Blobs */
+        .blob-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: morph 20s infinite;
+        }
+
+        .blob1 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .blob2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--coral), var(--orange));
+            top: 50%;
+            right: -150px;
+            animation-delay: 7s;
+        }
+
+        .blob3 {
+            width: 550px;
+            height: 550px;
+            background: linear-gradient(135deg, var(--teal), var(--lavender));
+            bottom: -200px;
+            left: 30%;
+            animation-delay: 14s;
+        }
+
+        @keyframes morph {
+            0%, 100% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+                transform: translate(50px, 50px) rotate(90deg);
+            }
+            50% {
+                border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+                transform: translate(0, 100px) rotate(180deg);
+            }
+            75% {
+                border-radius: 70% 30% 50% 50% / 30% 70% 40% 60%;
+                transform: translate(-50px, 50px) rotate(270deg);
+            }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: move;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--indigo);
+            border-radius: 50%;
+            opacity: 0;
+            animation: rise 15s infinite;
+        }
+
+        @keyframes rise {
+            0% { opacity: 0; transform: translateY(0) translateX(0); }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { opacity: 0; transform: translateY(-120vh) translateX(100px); }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 40px 80px;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.15));
+            border: 2px solid rgba(99,102,241,0.3);
+            color: var(--indigo);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.2s forwards;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--indigo), var(--purple), var(--coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.4s forwards, gradientShift 8s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .hero-tagline {
+            font-size: 1.15rem;
+            color: var(--charcoal);
+            font-weight: 500;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.8s forwards;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Stats Counter */
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1s forwards;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--gray);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(99,102,241,0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 6px 40px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 75px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.08);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--indigo), var(--coral));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        nav a:hover {
+            color: var(--indigo);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Intro Section */
+        .intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 100px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .intro.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .intro .highlight {
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Topic Grid with Glassmorphism */
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+
+        .topic-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            border: 2px solid rgba(99,102,241,0.15);
+            box-shadow: 0 10px 40px rgba(99,102,241,0.08);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%);
+            transform: rotate(0deg);
+            transition: transform 0.8s ease;
+        }
+
+        .topic-card:hover::before {
+            transform: rotate(180deg);
+        }
+
+        .topic-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 60px rgba(99,102,241,0.2);
+            border-color: var(--indigo);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .topic-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            filter: grayscale(0.2);
+        }
+
+        .topic-card:hover .topic-icon {
+            transform: scale(1.25) rotate(10deg);
+            filter: grayscale(0);
+        }
+
+        .topic-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .topic-card:hover h3 {
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .topic-card p {
+            color: var(--gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Interactive Assessment Tool */
+        .tool-widget {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(99,102,241,0.05));
+            backdrop-filter: blur(20px);
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(99,102,241,0.15);
+            border: 2px solid rgba(99,102,241,0.2);
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-widget::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--indigo), transparent 30%);
+            animation: rotateGradient 8s linear infinite;
+            opacity: 0.08;
+        }
+
+        @keyframes rotateGradient {
+            to { transform: rotate(360deg); }
+        }
+
+        .tool-widget h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tool-widget .subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tool-widget label {
+            display: block;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1.05rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tool-widget select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 15px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tool-widget select:focus {
+            outline: none;
+            border-color: var(--indigo);
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.1);
+            transform: scale(1.02);
+        }
+
+        .tool-widget button {
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(99,102,241,0.3);
+        }
+
+        .tool-widget button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .tool-widget button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .tool-widget button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 45px rgba(99,102,241,0.4);
+        }
+
+        .tool-widget button span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .result-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 2.5rem;
+            display: none;
+            border: 2px solid var(--indigo);
+            box-shadow: 0 10px 40px rgba(99,102,241,0.15);
+            animation: slideUp 0.6s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 120px;
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 2.5rem;
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--coral), var(--orange));
+            border-radius: 3px;
+            animation: expandLine 1s ease 0.5s forwards;
+        }
+
+        @keyframes expandLine {
+            to { width: 150px; }
+        }
+
+        .section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--charcoal);
+            margin: 3rem 0 1.5rem;
+            font-weight: 700;
+        }
+
+        .section p {
+            font-size: 1.08rem;
+            line-height: 1.9;
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+        }
+
+        .section ul, .section ol {
+            margin: 1.5rem 0 1.5rem 2rem;
+            line-height: 2;
+        }
+
+        .section li {
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+            font-size: 1.05rem;
+        }
+
+        .section li strong {
+            color: var(--indigo);
+            font-weight: 700;
+        }
+
+        /* Media Cards */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 3rem 0;
+        }
+
+        .media-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            border: 2px solid var(--light-gray);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .media-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--indigo), var(--coral), var(--teal));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .media-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .media-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(99,102,241,0.15);
+            border-color: var(--indigo);
+        }
+
+        .media-type {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            color: white;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+        }
+
+        .media-card h5 {
+            font-size: 1.25rem;
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .media-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .media-card a {
+            color: var(--indigo);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .media-card a::after {
+            content: '→';
+            transition: transform 0.3s ease;
+        }
+
+        .media-card a:hover {
+            color: var(--purple);
+        }
+
+        .media-card a:hover::after {
+            transform: translateX(5px);
+        }
+
+        /* Tables */
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 3rem 0;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(99,102,241,0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            color: white;
+            padding: 20px 24px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .comparison-table td {
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--light-gray);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(99,102,241,0.05);
+            transform: scale(1.01);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: rgba(248,247,244,0.5);
+        }
+
+        /* Chatbot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chatbot-button {
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 10px 35px rgba(99,102,241,0.4);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 15px 50px rgba(99,102,241,0.5);
+            animation: none;
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 115px;
+            right: 30px;
+            width: 400px;
+            height: 600px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 70px rgba(0,0,0,0.25);
+            display: none;
+            flex-direction: column;
+            animation: slideInUp 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow: hidden;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .chatbot-window.show {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            color: white;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h4 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .chatbot-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-close:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background: linear-gradient(to bottom, var(--cream), white);
+        }
+
+        .chatbot-input-container {
+            padding: 20px;
+            border-top: 2px solid var(--light-gray);
+            background: white;
+        }
+
+        .chatbot-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--light-gray);
+            border-radius: 30px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-input:focus {
+            outline: none;
+            border-color: var(--indigo);
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.1);
+        }
+
+        .message {
+            margin-bottom: 1.5rem;
+            padding: 14px 18px;
+            border-radius: 18px;
+            max-width: 85%;
+            animation: messageAppear 0.4s ease;
+            line-height: 1.6;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.bot {
+            background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1));
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 115px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--coral), var(--orange));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(255,107,107,0.3);
+            z-index: 999;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(255,107,107,0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--indigo), var(--purple));
+            color: white;
+            padding: 80px 40px 50px;
+            margin-top: 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--coral), var(--orange), var(--teal));
+        }
+
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            opacity: 0.9;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--coral);
+            transition: width 0.3s ease;
+        }
+
+        footer a:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        footer a:hover::after {
+            width: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .stats-row { gap: 30px; }
+            .stat-number { font-size: 2.5rem; }
+            nav ul { gap: 1rem; font-size: 0.85rem; }
+            .topic-grid { grid-template-columns: 1fr; }
+            .section h2 { font-size: 2.5rem; }
+            .intro h2 { font-size: 2.2rem; }
+            .chatbot-window { width: 90%; right: 5%; }
+            .container { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <h2>LOADING YOUR PM GUIDE</h2>
+        </div>
+    </div>
+
+    <!-- Morphing Background Blobs -->
+    <div class="blob-container">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge"> Free Irish Resource</div>
+            <h1>Complete Project Management Guide</h1>
+            <p class="hero-subtitle">For Small Businesses & Charities in Ireland</p>
+            <p class="hero-tagline">Everything you need to succeed in one interactive resource</p>
+            
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">Topics</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="100">0</div>
+                    <div class="stat-label">% Free</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">+ Resources</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo"> PM Guide Ireland</div>
+            <ul>
+                <li><a href="#teams">Teams</a></li>
+                <li><a href="#risk">Risk</a></li>
+                <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#ethics">Ethics</a></li>
+                <li><a href="#sustainability">Sustainability</a></li>
+                <li><a href="#governance">Governance</a></li>
+                <li><a href="#strategy">Strategy</a></li>
+                <li><a href="#planning">Planning</a></li>
+                <li><a href="#implementation">Implementation</a></li>
+                <li><a href="#stakeholders">Stakeholders</a></li>
+                <li><a href="#methodologies">Methodologies</a></li>
+                <li><a href="#ai">AI</a></li>
+                <li><a href="#funding">Funding</a></li>
+                <li><a href="#digital">Digital</a></li>
+                <li><a href="#volunteers">Volunteers</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Intro Section -->
+        <div class="intro" id="intro">
+            <h2>Welcome to Your <span class="highlight">Complete Resource</span></h2>
+            <p style="font-size: 1.2rem; color: var(--gray); line-height: 1.9;">This comprehensive guide covers all 15 essential project management topics specifically designed for Irish small businesses and charities. From traditional PM fundamentals to modern digital tools and AI integration, everything you need to succeed is presented right here.</p>
+        </div>
+
+        <!-- Topic Grid -->
+        <div class="topic-grid" id="topicGrid">
+            <div class="topic-card">
+                <div class="topic-icon">👥</div>
+                <h3>Teams</h3>
+                <p>Build high-performing project teams with clear roles and strong collaboration</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">⚠️</div>
+                <h3>Risk</h3>
+                <p>Identify, assess, and mitigate project risks effectively</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">🎯</div>
+                <h3>Leadership</h3>
+                <p>Lead with confidence, vision, and authentic Irish values</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">⚖️</div>
+                <h3>Ethics</h3>
+                <p>Navigate ethical considerations and GDPR compliance</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">🌱</div>
+                <h3>Sustainability</h3>
+                <p>Environmental & social responsibility for Irish organizations</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">🏛️</div>
+                <h3>Governance</h3>
+                <p>Establish robust governance structures and accountability</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">🎲</div>
+                <h3>Strategy</h3>
+                <p>Align projects with organizational strategic goals</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">📋</div>
+                <h3>Planning</h3>
+                <p>Create comprehensive, realistic project plans</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">⚡</div>
+                <h3>Implementation</h3>
+                <p>Execute projects effectively and efficiently</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">🤝</div>
+                <h3>Stakeholders</h3>
+                <p>Engage and manage all project stakeholders</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">🔄</div>
+                <h3>Methodologies</h3>
+                <p>Agile, Waterfall, PRINCE2, Lean, and hybrid approaches</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">🤖</div>
+                <h3>AI</h3>
+                <p>Leverage artificial intelligence for project success</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">💰</div>
+                <h3>Funding</h3>
+                <p>Secure grants and financial resources in Ireland</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">💻</div>
+                <h3>Digital Tools</h3>
+                <p>Technology solutions for maximum efficiency</p>
+            </div>
+            <div class="topic-card">
+                <div class="topic-icon">🙋</div>
+                <h3>Volunteers</h3>
+                <p>Recruit, manage, and retain volunteers effectively</p>
+            </div>
+        </div>
+
+        <!-- Interactive Assessment Tool -->
+        <div class="tool-widget" id="assessment">
+            <h3>🎯 Project Readiness Assessment</h3>
+            <p class="subtitle">Evaluate if your project is ready to launch - get instant, personalized feedback!</p>
+            
+            <label>1. Do you have a clear project objective?</label>
+            <select id="q1">
+                <option value="0">Select an option...</option>
+                <option value="3">Yes, well-defined and documented</option>
+                <option value="2">Somewhat clear, needs refinement</option>
+                <option value="1">Vague or unclear</option>
+            </select>
+
+            <label>2. Is your team identified and committed?</label>
+            <select id="q2">
+                <option value="0">Select an option...</option>
+                <option value="3">Yes, team is ready and committed</option>
+                <option value="2">Partially identified</option>
+                <option value="1">No team yet</option>
+            </select>
+
+            <label>3. Do you have secured funding?</label>
+            <select id="q3">
+                <option value="0">Select an option...</option>
+                <option value="3">Fully funded</option>
+                <option value="2">Partially funded</option>
+                <option value="1">No funding secured</option>
+            </select>
+
+            <label>4. Have you identified key risks?</label>
+            <select id="q4">
+                <option value="0">Select an option...</option>
+                <option value="3">Yes, with mitigation plans</option>
+                <option value="2">Identified but no plans yet</option>
+                <option value="1">Not yet identified</option>
+            </select>
+
+            <label>5. Do you have stakeholder buy-in?</label>
+            <select id="q5">
+                <option value="0">Select an option...</option>
+                <option value="3">Strong support from all key stakeholders</option>
+                <option value="2">Some support, working on others</option>
+                <option value="1">Limited or no stakeholder engagement</option>
+            </select>
+
+            <button onclick="assessReadiness()">
+                <span>Calculate My Readiness Score</span>
+            </button>
+
+            <div id="readiness-result" class="result-box">
+                <h4 style="color: var(--indigo); margin-bottom: 1.5rem; font-size: 1.5rem; font-family: 'Playfair Display', serif;">📊 Your Project Readiness Score</h4>
+                <div id="score-display"></div>
+                <div id="recommendation" style="margin-top: 1.5rem; padding: 20px; background: linear-gradient(135deg, rgba(99,102,241,0.05), rgba(139,92,246,0.05)); border-radius: 15px; border-left: 4px solid var(--indigo);"></div>
+            </div>
+        </div>
+
+<!-- Continue from here with all 15 sections -->
+<section id="teams" class="section">
+    <h2>👥 Teams</h2>
+    <p>Effective team management is the cornerstone of successful project delivery. Research by Katzenbach and Smith (1993) demonstrates that high-performing teams share common characteristics: clear purpose, complementary skills, mutual accountability, and shared commitment to working approaches.</p>
+    
+    <h3>Google's Project Aristotle Findings</h3>
+    <p>Google's massive study on team effectiveness identified <strong>psychological safety</strong> as the #1 predictor of team success. Teams where members feel safe to take risks and be vulnerable outperform others significantly.</p>
+    
+    <ul>
+        <li><strong>Psychological Safety:</strong> Members feel safe to speak up and take risks</li>
+        <li><strong>Dependability:</strong> Members reliably complete quality work on time</li>
+        <li><strong>Structure & Clarity:</strong> Clear goals, roles, and execution plans</li>
+        <li><strong>Meaning:</strong> Work is personally important to team members</li>
+        <li><strong>Impact:</strong> Team believes their work matters</li>
+    </ul>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Video</span>
+            <h5>The Secrets of Great Teamwork</h5>
+            <p>MIT research on team dynamics and communication patterns</p>
+            <a href="https://www.youtube.com/watch?v=C-wHdSJM_GI" target="_blank">Watch on TED</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Article</span>
+            <h5>What Google Learned From Teams</h5>
+            <p>Project Aristotle's groundbreaking findings on team performance</p>
+            <a href="https://www.aristotleperformance.com/post/project-aristotle-google-s-data-driven-insights-on-high-performing-teams" target="_blank">Read Research</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Guide</span>
+            <h5>Remote Work Rights in Ireland</h5>
+            <p>Legal framework and best practices for hybrid teams</p>
+            <a href="https://www.citizensinformation.ie/en/employment/employment-rights-and-conditions/contracts-of-employment/right-to-request-remote-working/" target="_blank">View Guide</a>
+        </div>
+    </div>
+</section>
+
+<section id="risk" class="section">
+    <h2>⚠️ Risk Management</h2>
+    <p>Risk management is a systematic process of identifying, analyzing, and responding to project risks. Effective risk management can mean the difference between project success and failure.</p>
+    
+    <h3>Risk Assessment Matrix</h3>
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                <th>Probability / Impact</th>
+                <th>Low Impact</th>
+                <th>Medium Impact</th>
+                <th>High Impact</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>High Probability</strong></td>
+                <td style="background: #fff9c4;">Medium Risk</td>
+                <td style="background: #ffcc80;">High Risk</td>
+                <td style="background: #ff8a80;">Critical Risk</td>
+            </tr>
+            <tr>
+                <td><strong>Medium Probability</strong></td>
+                <td style="background: #c8e6c9;">Low Risk</td>
+                <td style="background: #fff9c4;">Medium Risk</td>
+                <td style="background: #ffcc80;">High Risk</td>
+            </tr>
+            <tr>
+                <td><strong>Low Probability</strong></td>
+                <td style="background: #c8e6c9;">Low Risk</td>
+                <td style="background: #c8e6c9;">Low Risk</td>
+                <td style="background: #fff9c4;">Medium Risk</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Video</span>
+            <h5>Project Risk Management</h5>
+            <p>Complete tutorial on identifying and managing risks</p>
+            <a href="https://www.youtube.com/watch?v=jfaABy0E6r4" target="_blank">Watch Tutorial</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Template</span>
+            <h5>Free Risk Register Templates</h5>
+            <p>Downloadable Excel templates for risk tracking</p>
+            <a href="https://www.smartsheet.com/risk-register-templates" target="_blank">Download Free</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Guide</span>
+            <h5>Irish Business Risk Guide</h5>
+            <p>Department of Enterprise resources on risk management</p>
+            <a href="https://www.localenterprise.ie/Discover-Business-Supports/" target="_blank">Access Resources</a>
+        </div>
+    </div>
+</section>
+
+<section id="leadership" class="section">
+    <h2>🎯 Leadership</h2>
+    <p>Project leadership differs fundamentally from management. While management focuses on planning, organizing, and controlling, leadership emphasizes inspiring, motivating, and enabling others to contribute to project success.</p>
+    
+    <h3>Leadership Styles for Irish Context</h3>
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                <th>Leadership Style</th>
+                <th>Best For</th>
+                <th>Irish Context Application</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Transformational</strong></td>
+                <td>Change initiatives, innovation</td>
+                <td>Growing Irish tech and startup sector</td>
+            </tr>
+            <tr>
+                <td><strong>Servant</strong></td>
+                <td>Charity projects, community work</td>
+                <td>Aligns with Irish collaborative culture</td>
+            </tr>
+            <tr>
+                <td><strong>Democratic</strong></td>
+                <td>Expert teams, creative projects</td>
+                <td>Popular in Irish SME environments</td>
+            </tr>
+            <tr>
+                <td><strong>Coaching</strong></td>
+                <td>Team development, mentoring</td>
+                <td>Building capabilities in growing orgs</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Video</span>
+            <h5>Start With Why - Simon Sinek</h5>
+            <p>The famous TED talk with 60M+ views on inspirational leadership</p>
+            <a href="https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action" target="_blank">Watch TED Talk</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Course</span>
+            <h5>Leadership Skills Diploma (Free)</h5>
+            <p>Comprehensive free course from Alison (Irish company)</p>
+            <a href="https://alison.com/course/diploma-in-leadership-skills" target="_blank">Start Learning</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Podcast</span>
+            <h5>PM Podcast - Leadership Series</h5>
+            <p>Weekly episodes on project leadership strategies</p>
+            <a href="https://www.project-management-podcast.com/" target="_blank">Listen Now</a>
+        </div>
+    </div>
+</section>
+
+<section id="ethics" class="section">
+    <h2>⚖️ Ethics</h2>
+    <p>Ethical project management extends beyond compliance to encompass moral responsibility for project impacts on stakeholders, communities, and the environment.</p>
+    
+    <h3>PMI Code of Ethics - 4 Core Values</h3>
+    <ul>
+        <li><strong>Responsibility:</strong> Take ownership of decisions and their consequences</li>
+        <li><strong>Respect:</strong> Demonstrate consideration for all stakeholders</li>
+        <li><strong>Fairness:</strong> Make decisions objectively without bias</li>
+        <li><strong>Honesty:</strong> Understand truth and communicate truthfully</li>
+    </ul>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">PDF Guide</span>
+            <h5>Charities Governance Code</h5>
+            <p>Mandatory ethical standards for Irish charities</p>
+            <a href="https://www.charitiesregulator.ie/media/1609/charities-governance-code.pdf" target="_blank">Download PDF</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Resource</span>
+            <h5>GDPR Compliance for Projects</h5>
+            <p>Data Protection Commission guidance</p>
+            <a href="https://www.dataprotection.ie/en/organisations/know-your-obligations" target="_blank">View Obligations</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Video</span>
+            <h5>Business Ethics Explained</h5>
+            <p>Ethical decision-making frameworks</p>
+            <a href="https://www.youtube.com/watch?v=XodzDOMt3qU" target="_blank">Watch on YouTube</a>
+        </div>
+    </div>
+</section>
+
+<section id="sustainability" class="section">
+    <h2>🌱 Sustainability</h2>
+    <p>Sustainable project management integrates environmental, social, and economic considerations (Triple Bottom Line). Ireland has committed to ambitious climate targets.</p>
+    
+    <h3>Ireland's 2030 Climate Commitments</h3>
+    <ul>
+        <li>✅ 51% reduction in greenhouse gas emissions</li>
+        <li>✅ 80% of electricity from renewable sources</li>
+        <li>✅ Carbon neutrality by 2050</li>
+        <li>✅ Circular economy transition</li>
+        <li>✅ Just transition supporting affected workers</li>
+    </ul>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Toolkit</span>
+            <h5>EPA Green Business Resources</h5>
+            <p>Free environmental management tools</p>
+            <a href="https://www.epa.ie/our-services/licensing/licencesearch/" target="_blank">Access Toolkit</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Plan</span>
+            <h5>Climate Action Plan 2024</h5>
+            <p>Ireland's roadmap to climate neutrality</p>
+            <a href="https://www.gov.ie/en/publication/7bd8c-climate-action-plan-2023/" target="_blank">Read Full Plan</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Video</span>
+            <h5>Circular Economy in Action</h5>
+            <p>SEAI case studies from Irish businesses</p>
+            <a href="https://www.youtube.com/watch?v=w64Cdx8-DmM&list=PL_CB9_aTPxOMwfFnNgXP7eMlzz1nIviwh&index=3" target="_blank">Watch Examples</a>
+        </div>
+    </div>
+</section>
+
+<section id="governance" class="section">
+    <h2>🏛️ Governance</h2>
+    <p>Project governance establishes the decision-making framework, accountability structures, and control mechanisms that guide project execution.</p>
+    
+    <h3>6 Principles of Irish Charity Governance</h3>
+    <ol>
+        <li><strong>Advancing Charitable Purpose</strong> - Focus on mission delivery</li>
+        <li><strong>Behaving with Integrity</strong> - Act in good faith, avoid conflicts</li>
+        <li><strong>Leading People</strong> - Support and respect staff/volunteers</li>
+        <li><strong>Exercising Control</strong> - Effective internal controls</li>
+        <li><strong>Working Effectively</strong> - Clear roles and structures</li>
+        <li><strong>Being Accountable</strong> - Transparent reporting to stakeholders</li>
+    </ol>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Mandatory</span>
+            <h5>Governance Code (Required)</h5>
+            <p>Compulsory for all Irish registered charities</p>
+            <a href="https://www.charitiesregulator.ie/media/1609/charities-governance-code.pdf" target="_blank">Download PDF</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Resources</span>
+            <h5>Institute of Directors Ireland</h5>
+            <p>Corporate governance best practices</p>
+            <a href="https://www.iodireland.ie/" target="_blank">Explore Resources</a>
+        </div>
+    </div>
+</section>
+
+<section id="strategy" class="section">
+    <h2>🎲 Strategy</h2>
+    <p>Strategic project management ensures projects align with organizational objectives and contribute to competitive advantage.</p>
+    
+    <h3>Strategic Frameworks</h3>
+    <ul>
+        <li><strong>Porter's Five Forces:</strong> Analyze competitive environment</li>
+        <li><strong>SWOT Analysis:</strong> Strengths, Weaknesses, Opportunities, Threats</li>
+        <li><strong>Ansoff Matrix:</strong> Growth strategies (penetration, development, diversification)</li>
+        <li><strong>Theory of Change:</strong> Map causal pathway from activities to impact (for charities)</li>
+    </ul>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Video</span>
+            <h5>Michael Porter on Strategy</h5>
+            <p>Competitive strategy from the master himself</p>
+            <a href="https://www.youtube.com/watch?v=mYF2_FBCvXw" target="_blank">Watch Lecture</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Support</span>
+            <h5>Strategic Planning Help</h5>
+            <p>Free mentoring from Local Enterprise Offices</p>
+            <a href="https://www.localenterprise.ie/Discover-Business-Supports/" target="_blank">Get Support</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Toolkit</span>
+            <h5>Theory of Change for Charities</h5>
+            <p>The Wheel's guide for Irish nonprofits</p>
+            <a href="https://www.wheel.ie/funding" target="_blank">Access Guide</a>
+        </div>
+    </div>
+</section>
+
+<section id="planning" class="section">
+    <h2>📋 Planning</h2>
+    <p>Comprehensive planning is the foundation of project success. The PMI PMBOK identifies 8 key planning knowledge areas.</p>
+    
+    <h3>Essential Planning Components</h3>
+    <ul>
+        <li><strong>Scope Planning:</strong> Work Breakdown Structure (WBS)</li>
+        <li><strong>Schedule Planning:</strong> Critical Path Method (CPM)</li>
+        <li><strong>Cost Planning:</strong> Budget with contingency reserves</li>
+        <li><strong>Quality Planning:</strong> Metrics and acceptance criteria</li>
+        <li><strong>Resource Planning:</strong> Skills matrix and allocation</li>
+        <li><strong>Communications Planning:</strong> Stakeholder information needs</li>
+        <li><strong>Risk Planning:</strong> Risk register and responses</li>
+        <li><strong>Procurement Planning:</strong> Make vs. buy decisions</li>
+    </ul>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Video</span>
+            <h5>Project Planning Fundamentals</h5>
+            <p>Complete guide to planning essentials</p>
+            <a href="https://www.youtube.com/watch?v=LhBo0T4wcM0" target="_blank">Watch Tutorial</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Templates</span>
+            <h5>Free PM Templates Library</h5>
+            <p>WBS, Gantt charts, resource plans, and more</p>
+            <a href="https://www.projectmanagertemplate.com/freetemplates?scrollToProduct=meeting-minutes" target="_blank">Download Free</a>
+        </div>
+    </div>
+</section>
+
+<section id="implementation" class="section">
+    <h2>⚡ Implementation</h2>
+    <p>Execution transforms plans into reality. Successful implementation requires disciplined execution, adaptive management, and continuous stakeholder engagement.</p>
+    
+    <h3>Earned Value Management (EVM) Key Metrics</h3>
+    <ul>
+        <li><strong>SV (Schedule Variance):</strong> EV - PV (negative = behind schedule)</li>
+        <li><strong>CV (Cost Variance):</strong> EV - AC (negative = over budget)</li>
+        <li><strong>SPI (Schedule Performance Index):</strong> EV / PV (< 1 = behind)</li>
+        <li><strong>CPI (Cost Performance Index):</strong> EV / AC (< 1 = over budget)</li>
+    </ul>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Tool</span>
+            <h5>EVM Calculator & Templates</h5>
+            <p>Free Excel templates for earned value tracking</p>
+            <a href="https://xlsxtemplates.com/excel_templates/earned-value-management/#google_vignette" target="_blank">Download Tools</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Guide</span>
+            <h5>Agile Implementation Guide</h5>
+            <p>Agile Alliance's comprehensive resource</p>
+            <a href="https://www.agilealliance.org/agile101/" target="_blank">Learn Agile</a>
+        </div>
+    </div>
+</section>
+
+<section id="stakeholders" class="section">
+    <h2>🤝 Stakeholders</h2>
+    <p>Stakeholder management is consistently identified as a critical success factor. Freeman's stakeholder theory emphasizes considering interests of all affected parties.</p>
+    
+    <h3>Power-Interest Grid Strategy</h3>
+    <ul>
+        <li><strong>High Power, High Interest:</strong> Manage Closely (key players)</li>
+        <li><strong>High Power, Low Interest:</strong> Keep Satisfied</li>
+        <li><strong>Low Power, High Interest:</strong> Keep Informed</li>
+        <li><strong>Low Power, Low Interest:</strong> Monitor</li>
+    </ul>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Video</span>
+            <h5>Stakeholder Management Masterclass</h5>
+            <p>Comprehensive guide to engagement strategies</p>
+            <a href="https://www.youtube.com/watch?v=3251NgEX2M8" target="_blank">Watch Guide</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Toolkit</span>
+            <h5>Public Participation Tools</h5>
+            <p>Resources for community engagement in Ireland</p>
+            <a href="https://www.gov.ie/en/department-of-rural-and-community-development-and-the-gaeltacht/services/find-your-local-public-participation-network/">Access Tools</a>
+        </div>
+    </div>
+</section>
+
+<section id="methodologies" class="section">
+    <h2>🔄 Methodologies</h2>
+    <p>No single methodology suits all projects. Choose based on requirements certainty, technical complexity, and organizational culture.</p>
+    
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                <th>Methodology</th>
+                <th>Best For</th>
+                <th>Key Characteristic</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Waterfall</strong></td>
+                <td>Construction, regulatory, fixed requirements</td>
+                <td>Sequential phases, extensive documentation</td>
+            </tr>
+            <tr>
+                <td><strong>Agile/Scrum</strong></td>
+                <td>Software, innovation, evolving requirements</td>
+                <td>Iterative sprints, continuous delivery</td>
+            </tr>
+            <tr>
+                <td><strong>PRINCE2</strong></td>
+                <td>Public sector, large structured projects</td>
+                <td>Stage gates, defined roles, governance</td>
+            </tr>
+            <tr>
+                <td><strong>Lean</strong></td>
+                <td>Process improvement, efficiency</td>
+                <td>Waste elimination, continuous improvement</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Official Guide</span>
+            <h5>The Scrum Guide</h5>
+            <p>Definitive guide to Scrum framework</p>
+            <a href="https://scrumguides.org/scrum-guide.html" target="_blank">Read Guide</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Video</span>
+            <h5>Agile Fundamentals</h5>
+            <p>Complete introduction to Agile methodology</p>
+            <a href="https://www.youtube.com/watch?v=GzzkpAOxHXs" target="_blank">Watch Now</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Course</span>
+            <h5>PM Methodologies Comparison</h5>
+            <p>Free Coursera course (audit option)</p>
+            <a href="https://www.coursera.org/learn/packt-project-management-methodologies-mb4yp?msockid=3581994c74f86edc17c68ca5759a6fc0" target="_blank">Enroll Free</a>
+        </div>
+    </div>
+</section>
+
+<section id="ai" class="section">
+    <h2>🤖 AI in Project Management</h2>
+    <p>Artificial Intelligence transforms PM through predictive analytics, intelligent scheduling, risk identification, and automated reporting.</p>
+    
+    <h3>AI Applications for Irish Organizations</h3>
+    <ul>
+        <li><strong>Predictive Analytics:</strong> Forecast delays and cost overruns</li>
+        <li><strong>Intelligent Scheduling:</strong> Optimize timelines automatically</li>
+        <li><strong>Risk Identification:</strong> NLP scans documents for hidden risks</li>
+        <li><strong>Resource Optimization:</strong> Balance workload across portfolios</li>
+        <li><strong>Automated Reporting:</strong> Generate status updates automatically</li>
+    </ul>
+    
+    <h3>Free AI Tools You Can Use Today</h3>
+    <ul>
+        <li>ClickUp AI - Task automation and writing assistance</li>
+        <li>Monday.com AI - Workflow automation and predictions</li>
+        <li>Asana Intelligence - Smart goals and workload balancing</li>
+        <li>ChatGPT/Claude - Planning assistance and communication</li>
+        <li>Microsoft Copilot - Integrated across Office 365</li>
+    </ul>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Course</span>
+            <h5>AI for Everyone (Free)</h5>
+            <p>Andrew Ng's accessible introduction to AI</p>
+            <a href="https://www.coursera.org/learn/ai-for-everyone" target="_blank">Start Learning</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Strategy</span>
+            <h5>Ireland's National AI Strategy</h5>
+            <p>Government roadmap and implementation plan</p>
+            <a href="https://www.gov.ie/en/department-of-enterprise-tourism-and-employment/press-releases/refreshed-national-ai-strategy-huge-opportunity-for-ireland-to-harness-ai-for-our-greater-good/" target="_blank">Read Strategy</a>
+        </div>
+    </div>
+</section>
+
+<section id="funding" class="section">
+    <h2>💰 Funding & Fundraising</h2>
+    <p>Multiple funding sources available for Irish organizations: government grants, EU funding, charitable grants, crowdfunding, and social investment.</p>
+    
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                <th>Funding Type</th>
+                <th>Best For</th>
+                <th>Key Irish Sources</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Government Grants</strong></td>
+                <td>SMEs, Innovation, R&D, Export</td>
+                <td>Enterprise Ireland, Local Enterprise Offices</td>
+            </tr>
+            <tr>
+                <td><strong>EU Funding</strong></td>
+                <td>Large projects, Cross-border collaboration</td>
+                <td>Horizon Europe, INTERREG, ESF+</td>
+            </tr>
+            <tr>
+                <td><strong>Charitable Grants</strong></td>
+                <td>Charities, Community groups, Social causes</td>
+                <td>Community Foundation Ireland, Rethink Ireland</td>
+            </tr>
+            <tr>
+                <td><strong>Crowdfunding</strong></td>
+                <td>Community projects, Startups, Creative work</td>
+                <td>Fundit.ie, GoFundMe, Kickstarter</td>
+            </tr>
+            <tr>
+                <td><strong>Social Investment</strong></td>
+                <td>Social enterprises, Impact ventures</td>
+                <td>Social Finance Foundation, Social Entrepreneurs Ireland</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Grants</span>
+            <h5>Enterprise Ireland Funding</h5>
+            <p>Full catalog of business support grants</p>
+            <a href="https://www.enterprise-ireland.com/en/funding-supports/" target="_blank">Explore Funding</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Database</span>
+            <h5>Charity Grants Search</h5>
+            <p>Searchable funding opportunities database</p>
+            <a href="https://www.communityfoundation.ie/grants" target="_blank">Search Grants</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Hub</span>
+            <h5>The Wheel Funding Resources</h5>
+            <p>Comprehensive funding support for charities</p>
+            <a href="https://www.wheel.ie/funding" target="_blank">Access Hub</a>
+        </div>
+    </div>
+</section>
+
+<section id="digital" class="section">
+    <h2>💻 Digital Transformation & Tools</h2>
+    <p>Technology dramatically improves project efficiency. Strategic adoption of digital tools is essential for modern organizations.</p>
+    
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                <th>Tool Category</th>
+                <th>Free Options</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Project Management</strong></td>
+                <td>Trello, Asana (free tier), Monday.com (free tier)</td>
+                <td>Task tracking, team collaboration, timelines</td>
+            </tr>
+            <tr>
+                <td><strong>Communication</strong></td>
+                <td>Slack (free tier), Microsoft Teams, Google Meet</td>
+                <td>Team chat, video conferencing, file sharing</td>
+            </tr>
+            <tr>
+                <td><strong>File Storage</strong></td>
+                <td>Google Drive (15GB), Dropbox, OneDrive</td>
+                <td>Cloud storage, document collaboration</td>
+            </tr>
+            <tr>
+                <td><strong>Accounting</strong></td>
+                <td>Wave Accounting, GnuCash</td>
+                <td>Financial management for small organizations</td>
+            </tr>
+            <tr>
+                <td><strong>CRM</strong></td>
+                <td>HubSpot CRM, Zoho CRM (free tier)</td>
+                <td>Donor/customer relationship management</td>
+            </tr>
+            <tr>
+                <td><strong>Design</strong></td>
+                <td>Canva (free tier), GIMP, Inkscape</td>
+                <td>Graphics, social media, presentations</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Grant</span>
+            <h5>Grow Digital Voucher</h5>
+            <p>€5,000 grant for digital transformation</p>
+            <a href="https://www.localenterprise.ie/portal/growdigital/what-is-the-grow-digital-voucher-/grow-digital-grant.html" target="_blank">Apply Now</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Training</span>
+            <h5>Google Digital Garage</h5>
+            <p>Free digital skills training and certification</p>
+            <a href="https://skillshop.exceedlms.com/student/catalog/list?category_ids=7879&locale=en-GB" target="_blank">Start Learning</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Platform</span>
+            <h5>TechSoup for Nonprofits</h5>
+            <p>Discounted and free tech for charities</p>
+            <a href="https://www.techsoup.org/support/articles-and-how-tos" target="_blank">Access Tools</a>
+        </div>
+    </div>
+</section>
+
+<section id="volunteers" class="section">
+    <h2>🙋 Volunteer Management</h2>
+    <p>For Irish charities and community organizations, volunteers are invaluable resources. Effective management ensures engagement, retention, and impact.</p>
+    
+    <h3>The Volunteer Journey Cycle</h3>
+    <ol>
+        <li><strong>Attract:</strong> Recruit through compelling messaging and visibility</li>
+        <li><strong>Onboard:</strong> Welcome, train, and orient new volunteers</li>
+        <li><strong>Engage:</strong> Provide meaningful work and ongoing support</li>
+        <li><strong>Retain:</strong> Recognize contributions and maintain satisfaction</li>
+        <li><strong>Advocate:</strong> Transform volunteers into ambassadors</li>
+        <li><strong>Evaluate:</strong> Assess impact and continuously improve</li>
+    </ol>
+    
+    <h3>Best Practices for Irish Charities</h3>
+    <ul>
+        <li><strong>Clear Role Descriptions:</strong> Define expectations, time commitments, and outcomes</li>
+        <li><strong>Proper Training:</strong> Invest in onboarding and skill development</li>
+        <li><strong>Recognition:</strong> Acknowledge contributions through awards, events, testimonials</li>
+        <li><strong>Two-Way Communication:</strong> Regular check-ins and feedback loops</li>
+        <li><strong>Impact Sharing:</strong> Show volunteers how their work makes a difference</li>
+        <li><strong>Flexibility:</strong> Offer remote, micro-volunteering, and flexible schedules</li>
+    </ul>
+    
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-type">Platform</span>
+            <h5>Volunteer Ireland</h5>
+            <p>National database for volunteer recruitment</p>
+            <a href="https://www.volunteer.ie/" target="_blank">Find Volunteers</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Toolkit</span>
+            <h5>Volunteer Management Resources</h5>
+            <p>Comprehensive guides from Volunteering Ireland</p>
+            <a href="https://www.volunteer.ie/resource_library_cat/how-to-guides/" target="_blank">Access Toolkit</a>
+        </div>
+        <div class="media-card">
+            <span class="media-type">Software</span>
+            <h5>Free Volunteer Tracking</h5>
+            <p>VolunteerHub offers free tier for small orgs</p>
+            <a href="https://www.volunteerhub.com/" target="_blank">Explore Tools</a>
+        </div>
+    </div>
+</section>
+
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-button" onclick="toggleChatbot()">💬</button>
+        <div class="chatbot-window" id="chatbot">
+            <div class="chatbot-header">
+                <h4>🤖 PM Assistant</h4>
+                <button class="chatbot-close" onclick="toggleChatbot()">×</button>
+            </div>
+            <div class="chatbot-messages" id="chat-messages">
+                <div class="message bot">
+                    👋 <strong>Hello!</strong> I'm your Project Management Assistant. I can help you with:
+                    <ul style="margin: 10px 0 0 20px; line-height: 1.8;">
+                        <li>Finding Irish funding sources</li>
+                        <li>Risk assessment strategies</li>
+                        <li>Team building advice</li>
+                        <li>Digital tools recommendations</li>
+                        <li>Project planning guidance</li>
+                    </ul>
+                    What would you like to know?
+                </div>
+            </div>
+            <div class="chatbot-input-container">
+                <input type="text" class="chatbot-input" id="chat-input" placeholder="Type your question..." onkeypress="if(event.key==='Enter')sendMessage()">
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Continue Your PM Journey</h3>
+        <p>Continuous learning and improvement are the keys to project success</p>
+        
+        <div class="footer-links">
+            <a href="https://www.pmi.org/" target="_blank">PMI</a>
+            <a href="https://www.enterprise-ireland.com/en/" target="_blank">Enterprise Ireland</a>
+            <a href="https://www.charitiesregulator.ie/" target="_blank">Charities Regulator</a>
+            <a href="https://www.localenterprise.ie/" target="_blank">Local Enterprise</a>
+            <a href="https://www.wheel.ie/" target="_blank">The Wheel</a>
+            <a href="https://www.volunteer.ie/" target="_blank">Volunteer Ireland</a>
+        </div>
+
+        <p style="margin-top: 3rem; opacity: 0.8; font-size: 0.95rem;">
+            Created for Irish SMEs & Charities | April 2026 | 100% Free Resources
+        </p>
+    </footer>
+
+    <script>
+        // Page Loader
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('pageLoader').classList.add('hidden');
+            }, 1800);
+        });
+
+        // Create Floating Particles
+        const particlesContainer = document.getElementById('particles');
+        for(let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+            
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+            
+            if(winScroll > 100) {
+                navbar.classList.add('scrolled');
+                scrollTop.classList.add('show');
+            } else {
+                navbar.classList.remove('scrolled');
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.section, .intro, .topic-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Stagger topic cards animation
+        document.querySelectorAll('.topic-card').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.08}s`;
+        });
+
+        // Animated Counters
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 60;
+            const timer = setInterval(() => {
+                current += increment;
+                if(current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+
+        // Trigger counter animations when in view
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const numbers = entry.target.querySelectorAll('.stat-number');
+                    numbers.forEach(num => {
+                        const target = parseInt(num.getAttribute('data-target'));
+                        animateCounter(num, target);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsRow = document.querySelector('.stats-row');
+        if(statsRow) statsObserver.observe(statsRow);
+
+        // Assessment Tool
+        function assessReadiness() {
+            const scores = [1,2,3,4,5].map(i => parseInt(document.getElementById('q'+i).value));
+            
+            if(scores.includes(0)) {
+                alert('Please answer all questions before calculating your score!');
+                return;
+            }
+            
+            const total = scores.reduce((a,b) => a+b, 0);
+            const percentage = (total/15)*100;
+            let color, recommendation;
+            
+            if(percentage >= 80) {
+                color = 'var(--teal)';
+                recommendation = '✅ <strong>Ready to Launch!</strong><br><br>Your project is well-prepared with all key elements in place. You have strong foundations across objectives, team, funding, risk management, and stakeholder engagement.<br><br><strong>Next Steps:</strong><br>• Proceed with confidence while continuing to monitor and adapt<br>• Document your project plan comprehensively<br>• Schedule your kickoff meeting<br>• Set up your tracking systems';
+            } else if(percentage >= 60) {
+                color = 'var(--orange)';
+                recommendation = '⚠️ <strong>Almost Ready</strong><br><br>Your project has good foundations but needs strengthening in some areas. Focus on addressing gaps identified in your weaker responses.<br><br><strong>Priority Actions:</strong><br>• Secure full funding commitments<br>• Finalize risk mitigation plans<br>• Clarify any vague objectives<br>• Build stronger stakeholder alignment<br>• Complete team commitments';
+            } else {
+                color = 'var(--coral)';
+                recommendation = '🚨 <strong>Not Ready Yet</strong><br><br>Significant preparation is needed before launch. Don\'t be discouraged - this assessment helps you avoid costly mistakes.<br><br><strong>Critical Next Steps:</strong><br>1. Clarify and document objectives<br>2. Secure team commitments<br>3. Identify funding sources<br>4. Conduct comprehensive risk assessment<br>5. Build stakeholder support<br><br>Consider delaying launch until these fundamentals are in place.';
+            }
+            
+            document.getElementById('score-display').innerHTML = `
+                <div style="text-align:center;padding:30px;">
+                    <div style="font-size:5rem;font-weight:800;color:${color};text-shadow:2px 2px 8px rgba(0,0,0,0.1);font-family:'Playfair Display',serif;">${percentage.toFixed(0)}%</div>
+                    <p style="font-size:1.2rem;color:var(--gray);margin-top:15px;font-weight:500;">Readiness Score: ${total} / 15 points</p>
+                </div>`;
+            
+            document.getElementById('recommendation').innerHTML = recommendation;
+            document.getElementById('readiness-result').classList.add('show');
+            document.getElementById('readiness-result').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+        }
+
+        // Chatbot Functions
+        function toggleChatbot() {
+            document.getElementById('chatbot').classList.toggle('show');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if(!msg) return;
+            
+            const container = document.getElementById('chat-messages');
+            container.innerHTML += `<div class="message user">${msg}</div>`;
+            input.value = '';
+            container.scrollTop = container.scrollHeight;
+            
+            setTimeout(() => {
+                let response = getResponse(msg.toLowerCase());
+                container.innerHTML += `<div class="message bot">${response}</div>`;
+                container.scrollTop = container.scrollHeight;
+            }, 900);
+        }
+
+        function getResponse(msg) {
+            if(msg.includes('fund') || msg.includes('grant') || msg.includes('money')) {
+                return '💰 <strong>Irish Funding Sources:</strong><br><br>• <strong>Enterprise Ireland</strong> for business grants<br>• <strong>Local Enterprise Offices</strong> for SME support<br>• <strong>Community Foundation Ireland</strong> for charity grants<br>• <strong>Trading Online Voucher</strong> (€2,500)<br>• <strong>The Wheel</strong> for nonprofit resources<br><br>Check the <strong>Funding</strong> section above for detailed information!';
+            }
+            if(msg.includes('risk')) {
+                return '⚠️ <strong>Risk Management Steps:</strong><br><br>1. Identify all potential risks<br>2. Assess probability and impact using matrix<br>3. Create detailed mitigation plans<br>4. Monitor regularly throughout project<br>5. Update risk register continuously<br><br>See the <strong>Risk</strong> section for templates and tools!';
+            }
+            if(msg.includes('team') || msg.includes('volunteer')) {
+                return '👥 <strong>Team Success Factors:</strong><br><br>• <strong>Psychological safety</strong> (#1 predictor per Google)<br>• Clear roles and responsibilities<br>• Regular communication channels<br>• Recognition and support systems<br><br>Visit <strong>Teams</strong> and <strong>Volunteers</strong> sections for detailed guidance!';
+            }
+            if(msg.includes('digital') || msg.includes('tool') || msg.includes('software')) {
+                return '💻 <strong>Free Tools for Irish Orgs:</strong><br><br>• <strong>Trello/Asana</strong> for project management<br>• <strong>Slack/Teams</strong> for communication<br>• <strong>Google Drive</strong> for collaboration<br>• <strong>Canva</strong> for design<br>• <strong>Wave</strong> for accounting<br><br>See the <strong>Digital</strong> section for complete list!';
+            }
+            if(msg.includes('ready') || msg.includes('start') || msg.includes('begin')) {
+                return '🎯 Try our <strong>Project Readiness Assessment</strong> tool above! It evaluates 5 key areas and provides personalized recommendations on whether your project is ready to launch.';
+            }
+            if(msg.includes('agile') || msg.includes('scrum') || msg.includes('methodology')) {
+                return '🔄 <strong>Choose Your Methodology:</strong><br><br>• <strong>Waterfall:</strong> Fixed requirements<br>• <strong>Agile/Scrum:</strong> Evolving needs<br>• <strong>PRINCE2:</strong> Public sector<br>• <strong>Lean:</strong> Efficiency focus<br><br>See <strong>Methodologies</strong> section for detailed comparison!';
+            }
+            return '🤔 <strong>I can help with:</strong><br><br>• Irish funding and grants<br>• Risk management strategies<br>• Team building techniques<br>• Digital tools selection<br>• Project planning guidance<br>• Methodology selection<br>• Volunteer management<br><br>What specific topic interests you?';
+        }
+
+        // Smooth scrolling for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({behavior: 'smooth', block: 'start'});
+                }
+            });
+        });
+    </script>
+</body>
+</html>
